@@ -1,0 +1,419 @@
+{
+  "name": "netezza-vscode",
+  "displayName": "IBM NETEZZA WORKBENCH",
+  "description": "A standalone VSCode extension for IBM Netezza databases with multi-database support and integrated query execution.",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.78.0"
+  },
+  "publisher": "IBM",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IBM/netezza-sqltool"
+  },
+  "bugs": {
+    "url": "https://github.com/IBM/netezza-sqltool"
+  },
+  "keywords": [
+    "netezza",
+    "ibm",
+    "nps",
+    "database",
+    "sql",
+    "explorer",
+    "query"
+  ],
+  "galleryBanner": {
+    "theme": "dark",
+    "color": "#333333"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Programming Languages",
+    "Data Science",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "netezza-explorer-container",
+          "title": "Netezza Databases",
+          "icon": "icons/netezza/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "netezza-explorer-container": [
+        {
+          "id": "netezzaAccountForm",
+          "name": "Add Connection",
+          "type": "webview",
+          "when": "netezza.showAccountForm",
+          "icon": "icons/netezza/activitybar.svg"
+        },
+        {
+          "id": "netezzaExplorer",
+          "name": "Connections",
+          "contextualTitle": "Netezza Explorer",
+          "icon": "icons/netezza/activitybar.svg"
+        },
+        {
+          "id": "netezzaQueryHistory",
+          "name": "Query History",
+          "contextualTitle": "Query History",
+          "icon": "icons/netezza/activitybar.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "netezza.addConnection",
+        "title": "Add Connection",
+        "category": "Netezza",
+        "icon": "$(add)"
+      },
+      {
+        "command": "netezza.editConnection",
+        "title": "Edit Connection",
+        "category": "Netezza",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "netezza.deleteConnection",
+        "title": "Delete Connection",
+        "category": "Netezza",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "netezza.refreshTree",
+        "title": "Refresh",
+        "category": "Netezza",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "netezza.connectToDatabase",
+        "title": "Connect",
+        "category": "Netezza",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "netezza.disconnectFromDatabase",
+        "title": "Disconnect",
+        "category": "Netezza",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "netezza.showTableData",
+        "title": "Show Table Data",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.describeTable",
+        "title": "Describe Table",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.showViewData",
+        "title": "Show View Data",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.describeView",
+        "title": "Describe View",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.setActiveDatabase",
+        "title": "Set as Active Database",
+        "category": "Netezza",
+        "icon": "$(check)"
+      },
+      {
+        "command": "netezza.showActiveDatabase",
+        "title": "Show Active Database",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.fetchActiveSessions",
+        "title": "Monitor Active Sessions",
+        "category": "Netezza",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "netezza.fetchActiveQueries",
+        "title": "Monitor Active Queries",
+        "category": "Netezza",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "netezza.openQueryFile",
+        "title": "Query",
+        "category": "Netezza",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "netezza.runQuery",
+        "title": "Run Query",
+        "category": "Netezza",
+        "icon": "$(play)"
+      },
+      {
+        "command": "netezza.generateInsertQuery",
+        "title": "Generate INSERT Query",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.generateSelectQuery",
+        "title": "Generate SELECT Query",
+        "category": "Netezza"
+      },
+      {
+        "command": "netezza.viewQueryHistoryItem",
+        "title": "View Query",
+        "category": "Netezza",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "netezza.refreshQueryHistory",
+        "title": "Refresh History",
+        "category": "Netezza",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "netezza.clearQueryHistory",
+        "title": "Clear History",
+        "category": "Netezza",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "netezza.showSessionsQueriesMenu",
+        "title": "Monitor current sessions/queries",
+        "category": "Netezza",
+        "icon": "$(table)"
+      },
+      {
+        "command": "netezza.showConnectionHistoryGraph",
+        "title": "Connection History Graph",
+        "category": "Netezza",
+        "icon": "$(graph)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "netezza.addConnection",
+          "when": "view == netezzaExplorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "netezza.openQueryFile",
+          "when": "view == netezzaExplorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "netezza.refreshTree",
+          "when": "view == netezzaExplorer",
+          "group": "navigation@3"
+        },
+        {
+          "command": "netezza.refreshQueryHistory",
+          "when": "view == netezzaQueryHistory",
+          "group": "navigation@1"
+        },
+        {
+          "command": "netezza.clearQueryHistory",
+          "when": "view == netezzaQueryHistory",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "netezza.runQuery",
+          "when": "resourceLangId == sql",
+          "group": "navigation@1"
+        },
+        {
+          "command": "netezza.showConnectionHistoryGraph",
+          "when": "resourceLangId == sql",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "netezza.connectToDatabase",
+          "when": "view == netezzaExplorer && viewItem == connection-disconnected",
+          "group": "inline@1"
+        },
+        {
+          "command": "netezza.editConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-disconnected",
+          "group": "inline@2"
+        },
+        {
+          "command": "netezza.deleteConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-disconnected",
+          "group": "inline@3"
+        },
+        {
+          "command": "netezza.connectToDatabase",
+          "when": "view == netezzaExplorer && viewItem == connection-disconnected",
+          "group": "1_connection@1"
+        },
+        {
+          "command": "netezza.editConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-disconnected",
+          "group": "1_connection@2"
+        },
+        {
+          "command": "netezza.deleteConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-disconnected",
+          "group": "1_connection@3"
+        },
+        {
+          "command": "netezza.disconnectFromDatabase",
+          "when": "view == netezzaExplorer && viewItem == connection-connected",
+          "group": "inline@1"
+        },
+        {
+          "command": "netezza.editConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-connected",
+          "group": "inline@2"
+        },
+        {
+          "command": "netezza.deleteConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-connected",
+          "group": "inline@3"
+        },
+        {
+          "command": "netezza.disconnectFromDatabase",
+          "when": "view == netezzaExplorer && viewItem == connection-connected",
+          "group": "1_connection@1"
+        },
+        {
+          "command": "netezza.editConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-connected",
+          "group": "1_connection@2"
+        },
+        {
+          "command": "netezza.deleteConnection",
+          "when": "view == netezzaExplorer && viewItem == connection-connected",
+          "group": "1_connection@3"
+        },
+        {
+          "command": "netezza.describeTable",
+          "when": "view == netezzaExplorer && viewItem == table",
+          "group": "2_table@2"
+        },
+        {
+          "command": "netezza.showTableData",
+          "when": "view == netezzaExplorer && viewItem == table",
+          "group": "2_table@1"
+        },
+        {
+          "command": "netezza.showViewData",
+          "when": "view == netezzaExplorer && viewItem == view",
+          "group": "2_view@1"
+        },
+        {
+          "command": "netezza.describeView",
+          "when": "view == netezzaExplorer && viewItem == view",
+          "group": "2_view@2"
+        },
+        {
+          "command": "netezza.generateInsertQuery",
+          "when": "view == netezzaExplorer && viewItem == table",
+          "group": "2_table@3"
+        },
+        {
+          "command": "netezza.generateSelectQuery",
+          "when": "view == netezzaExplorer && viewItem == table",
+          "group": "2_table@4"
+        },
+        {
+          "command": "netezza.setActiveDatabase",
+          "when": "view == netezzaExplorer && viewItem == database",
+          "group": "1_database@1"
+        },
+        {
+          "command": "netezza.setActiveDatabase",
+          "when": "view == netezzaExplorer && viewItem == database",
+          "group": "inline@1"
+        },
+        {
+          "command": "netezza.viewQueryHistoryItem",
+          "when": "view == netezzaExplorer && viewItem == query-history-item",
+          "group": "inline@1"
+        },
+        {
+          "command": "netezza.viewQueryHistoryItem",
+          "when": "view == netezzaQueryHistory && viewItem == query-history-item",
+          "group": "inline@1"
+        },
+        {
+          "command": "netezza.clearQueryHistory",
+          "when": "view == netezzaExplorer && viewItem == query-history-section",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Netezza",
+      "properties": {
+        "netezza.connections": {
+          "type": "array",
+          "default": [],
+          "description": "List of Netezza database connections",
+          "items": {
+            "type": "object"
+          }
+        },
+        "netezza.maxResultRows": {
+          "type": "number",
+          "default": 1000,
+          "description": "Maximum number of rows to display in query results"
+        },
+        "netezza.queryTimeout": {
+          "type": "number",
+          "default": 30,
+          "description": "Query execution timeout in seconds"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rimraf -rf out dist *.vsix",
+    "predev": "npm run clean",
+    "dev": "npm run watch",
+    "prebuild": "npm run clean",
+    "build": "npm run compile",
+    "esbuild": "esbuild --platform=node --tsconfig=./tsconfig.json --external:vscode --color=true --format=cjs",
+    "esbuild:webview": "esbuild --platform=browser --tsconfig=./tsconfig.json --color=true --format=iife",
+    "build:webview": "npm run esbuild:webview -- --bundle ./webview/charts.ts --outfile=./out/webview/charts.js --target=es2017 --minify --global-name=ChartsBundle",
+    "compile": "npm run build:webview && npm run esbuild -- --bundle ./src/extension.ts --outfile=./out/extension.js --target=es2017 --minify",
+    "watch": "npm run build:webview && npm run esbuild -- --bundle ./src/extension.ts --outfile=./out/extension.js --target=es2017 --sourcemap --watch",
+    "test": "ts-node test/driver.test.ts",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "vscode:uninstall": "node ./scripts/uninstall.js",
+    "test:uninstall": "node ./scripts/uninstall.js"
+  },
+  "dependencies": {
+    "@carbon/charts": "^1.27.11",
+    "ag-grid-community": "^31.0.0",
+    "d3": "^7.9.0",
+    "ibm-netezza": "^1.0.8"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.78.0",
+    "@vscode/vsce": "^2.19.0",
+    "esbuild": "^0.25.0",
+    "rimraf": "^5.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0"
+  }
+}
