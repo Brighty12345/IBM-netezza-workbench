@@ -1,0 +1,8 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circle outline in gray with transparent background -->
+  <circle cx="12" cy="12" r="10" fill="none" stroke="#8A8A8A" stroke-width="2"/>
+  <!-- Letter N in gray -->
+  <path d="M8.5 16.5 L8.5 7.5 L10.5 7.5 L13.5 13 L13.5 7.5 L15.5 7.5 L15.5 16.5 L13.5 16.5 L10.5 11 L10.5 16.5 Z" fill="#8A8A8A"/>
+</svg>
+
+<!-- Made with Bob -->
