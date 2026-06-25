@@ -30,39 +30,13 @@ export class ConnectionManager {
     
     try {
       const connectionsFile = path.join(storageUri.fsPath, 'connections.json');
-      let savedConnections: NetezzaConnection[] = [];
-      
-      // Try to load from file storage first
-      if (fs.existsSync(connectionsFile)) {
-        const data = fs.readFileSync(connectionsFile, 'utf8');
-        savedConnections = JSON.parse(data) as NetezzaConnection[];
-      } else {
-        // Check for old data in globalState and migrate
-        const oldGlobalState = this.context.globalState.get<NetezzaConnection[]>('netezza.connections', []);
-        if (oldGlobalState.length > 0) {
-          savedConnections = oldGlobalState;
-          // Clear old globalState
-          this.context.globalState.update('netezza.connections', undefined);
-        } else {
-          // Check for even older data in settings
-          const config = vscode.workspace.getConfiguration('netezza');
-          const oldSettings = config.get<NetezzaConnection[]>('connections', []);
-          if (oldSettings.length > 0) {
-            savedConnections = oldSettings;
-            // Clear old settings
-            config.update('connections', [], vscode.ConfigurationTarget.Global);
-          }
-        }
-        
-        // Save to new file storage if we migrated data
-        if (savedConnections.length > 0) {
-          if (!fs.existsSync(storageUri.fsPath)) {
-            fs.mkdirSync(storageUri.fsPath, { recursive: true });
-          }
-          fs.writeFileSync(connectionsFile, JSON.stringify(savedConnections, null, 2), 'utf8');
-        }
+
+      if (!fs.existsSync(connectionsFile)) {
+        return;
       }
-      
+
+      const data = fs.readFileSync(connectionsFile, 'utf8');
+      const savedConnections = JSON.parse(data) as NetezzaConnection[];
       savedConnections.forEach(conn => {
         this.connections.set(conn.id, conn);
         this.connectionStatus.set(conn.id, { id: conn.id, connected: false });

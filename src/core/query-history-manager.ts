@@ -98,38 +98,13 @@ export class QueryHistoryManager {
     
     try {
       const historyFile = path.join(storageUri.fsPath, 'query-history.json');
-      let saved: QueryHistoryItem[] = [];
-      
-      // Try to load from file storage first
-      if (fs.existsSync(historyFile)) {
-        const data = fs.readFileSync(historyFile, 'utf8');
-        saved = JSON.parse(data) as QueryHistoryItem[];
-      } else {
-        // Check for old data in globalState and migrate
-        const oldGlobalState = this.context.globalState.get<QueryHistoryItem[]>('netezza.queryHistory', []);
-        if (oldGlobalState.length > 0) {
-          saved = oldGlobalState;
-          // Clear old globalState
-          this.context.globalState.update('netezza.queryHistory', undefined);
-        } else {
-          // Check for even older data in workspaceState
-          const oldWorkspaceState = this.context.workspaceState.get<QueryHistoryItem[]>('netezza.queryHistory', []);
-          if (oldWorkspaceState.length > 0) {
-            saved = oldWorkspaceState;
-            // Clear old workspaceState
-            this.context.workspaceState.update('netezza.queryHistory', undefined);
-          }
-        }
-        
-        // Save to new file storage if we migrated data
-        if (saved.length > 0) {
-          if (!fs.existsSync(storageUri.fsPath)) {
-            fs.mkdirSync(storageUri.fsPath, { recursive: true });
-          }
-          fs.writeFileSync(historyFile, JSON.stringify(saved, null, 2), 'utf8');
-        }
+
+      if (!fs.existsSync(historyFile)) {
+        return;
       }
-      
+
+      const data = fs.readFileSync(historyFile, 'utf8');
+      const saved = JSON.parse(data) as QueryHistoryItem[];
       // Convert timestamp strings back to Date objects
       this.history = saved.map(item => ({
         ...item,
