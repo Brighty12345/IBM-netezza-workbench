@@ -2,7 +2,7 @@
   "name": "netezza-vscode",
   "displayName": "IBM NETEZZA WORKBENCH",
   "description": "A standalone VSCode extension for IBM Netezza databases with multi-database support and integrated query execution.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "engines": {
     "vscode": "^1.78.0"
   },
@@ -396,9 +396,7 @@
     "watch": "npm run build:webview && npm run esbuild -- --bundle ./src/extension.ts --outfile=./out/extension.js --target=es2017 --sourcemap --watch",
     "test": "ts-node test/driver.test.ts",
     "package": "vsce package",
-    "publish": "vsce publish",
-    "vscode:uninstall": "node ./scripts/uninstall.js",
-    "test:uninstall": "node ./scripts/uninstall.js"
+    "publish": "vsce publish"
   },
   "dependencies": {
     "@carbon/charts": "^1.27.11",
